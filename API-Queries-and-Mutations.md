@@ -1,7 +1,14 @@
+# Index
+
+- [Queries]()
+    + [ongs]()
+- [Mutations]()
+    + [create_ong]()
+
 # Queries
 
 Query is a read operation.
-
+Use queries to get and filter data from database to fulfill forms and render information on a front end application.
 ## ongs
 
 Query all registered ONGs.
@@ -40,6 +47,7 @@ query{
           longitude
         }
         description
+        donation_link
       }
     }
   }
@@ -82,6 +90,7 @@ API response example:
               "longitude": -123.0353528
             },
             "description": "We help people"
+            "donation_link": "http:donation.paypal/some_donation_link"
           }
         }
       ]
@@ -89,6 +98,85 @@ API response example:
   }
 }
 ```
+
+## filters
+
+- `name`: Filter by exact name.
+    + **Data Type**: `string`;
+    * example:
+
+```js
+  query{
+    ongs(name: "BAFB: Baz Association of Foo Bar"){
+      edges{
+        node{
+          name
+        }
+      }
+    }
+  }
+```
+
+- `name__icontains`: Filter by partial name.
+    + **Data Type**: `string`;
+    * example:
+
+```js
+  query{
+    ongs(name__icontains: "BAFB"){
+      edges{
+        node{
+          name
+        }
+      }
+    }
+  }
+```
+
+- `name__in`: Filter by a list of names.
+    + **Data Type**: `string`;
+    * example:
+
+```js
+  query{
+    ongs(name__in: ["BAFB: Baz Association of Foo Bar", "Greenpeace"]){
+      edges{
+        node{
+          name
+        }
+      }
+    }
+  }
+```
+
+
+- `federal_public_utility_certificate__cnpj`:
+- `federal_public_utility_certificate__cnpj__in`:
+- `federal_public_utility_certificate__mj_process`:
+- `federal_public_utility_certificate__mj_process__in`:
+- `state_public_utility_certificate__cnpj`:
+- `state_public_utility_certificate__cnpj__in`:
+- `state_public_utility_certificate__mj_process`:
+- `state_public_utility_certificate__mj_process__in`:
+- `municipal_public_utility_certificate__cnpj`
+- `municipal_public_utility_certificate__cnpj__in`:
+- `municipal_public_utility_certificate__mj_process`:
+- `municipal_public_utility_certificate__mj_process__in`:
+- `phone_contact`:
+- `phone_contact__in`:
+- `address`:
+- `address__in`:
+- `address__icontains`:
+- `country`:
+- `country__in`:
+- `country__icontains`:
+- `state`:
+- `state__in`:
+- `state__icontains`:
+- `city`:
+- `city__in`:
+- `city__icontains`:
+
 
 
 # Mutations
