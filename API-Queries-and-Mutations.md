@@ -108,7 +108,7 @@ The above example illustrates all fields from the query, although being an Graph
 ```
 
 - `name__in`: Filter by a list of names.
-    + **Data Type**: `string`;
+    + **Data Type**:  `list` of `string`;
     * example:
 
 ```js
@@ -141,7 +141,7 @@ The above example illustrates all fields from the query, although being an Graph
 ```
 
 - `phone_contact__in`: Filter by list of phone numbers.
-    + **Data Type**: `string`;
+    + **Data Type**:  `list` of `string`;
     * example:
 
 ```js
@@ -167,26 +167,165 @@ The above example illustrates all fields from the query, although being an Graph
       edges{
         node{
           name
-          phone_contact
+          address
         }
       }
     }
   }
 ```
 
-- `address__in`:
-- `address__icontains`:
-- `country`:
-- `country__in`:
-- `country__icontains`:
-- `state`:
-- `state__in`:
-- `state__icontains`:
+- `address__in`: Filter by list of addresses.
+    + **Data Type**:  `list` of `string`;
+    * example:
+
+```js
+  query{
+    ongs(address__in: ["Evergreen Terrace, 742", "Rua XV de Novembro"]){
+      edges{
+        node{
+          name
+          address
+        }
+      }
+    }
+  }
+```
+- `address__icontains`: Filter by partial address.
+    + **Data Type**: `string`;
+    * example:
+
+```js
+  query{
+    ongs(address: "Evergreen"){
+      edges{
+        node{
+          name
+          address
+        }
+      }
+    }
+  }
+```
+
+- `country`: Filter by country
+    + **Data Type**: `string`;
+    * example:
+
+```js
+  query{
+    ongs(country: "BR"){
+      edges{
+        node{
+          name
+          country
+        }
+      }
+    }
+  }
+```
+
+- `country__in`: Filter by list of countries
+    + **Data Type**: `list` of `string`;
+    * example:
+
+```js
+  query{
+    ongs(country__in: ["BR", "US"]){
+      edges{
+        node{
+          name
+          country
+        }
+      }
+    }
+  }
+```
+
+- `state`: Filter by State
+    + **Data Type**: `string`;
+    * example:
+
+```js
+  query{
+    ongs(state: "PR"){
+      edges{
+        node{
+          name
+          state
+        }
+      }
+    }
+  }
+```
+- `state__in`: Filter by list of States.
+    + **Data Type**:  `list` of `string`;
+    * example:
+
+```js
+  query{
+    ongs(state__in: ["PR", "SP"]){
+      edges{
+        node{
+          name
+          country
+        }
+      }
+    }
+  }
+```
+
 - `city`:
-- `city__in`:
-- `city__icontains`:
+    + **Data Type**: `string`;
+    * example:
 
+```js
+  query{
+    ongs(city: "Curitiba"){
+      edges{
+        node{
+          name
+          country
+        }
+      }
+    }
+  }
+```
 
+- `city__in`: Filter by list of cities
+    + **Data Type**: `string`;
+    * example:
+
+```js
+  query{
+    ongs(city__in: ["Curitiba", "New York"]){
+      edges{
+        node{
+          name
+          country
+        }
+      }
+    }
+  }
+```
+
+- `city__icontains`: Filter by partial city name
+    + **Data Type**: `string`;
+    * example:
+
+```js
+  query{
+    ongs(city__icontains: "São P"){
+      edges{
+        node{
+          name
+          country
+        }
+      }
+    }
+  }
+```
+
+<hr />
 
 # Mutations
 
