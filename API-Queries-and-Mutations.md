@@ -22,23 +22,8 @@ query{
       node{
         id
         name
-        cnas{
-          registration_number
-        }
-        federal_public_utility_certificate{
-          cnpj
-          mj_process
-        }
-        state_public_utility_certificate{
-          cnpj
-          mj_process
-        }
-        municipal_public_utility_certificate{
-          cnpj
-          mj_process
-        }
         phone_contact
-    		address
+    	address
         country
         state
         city
@@ -46,6 +31,7 @@ query{
           latitude
           longitude
         }
+        shirt_description
         description
         donation_link
       }
@@ -65,21 +51,6 @@ API response example:
           "node": {
             "id": "T05HVHlwZTox",
             "name": "WTV: Whatever",
-            "cnas": {
-              "registration_number": "0000000"
-            },
-            "federal_public_utility_certificate": {
-              "cnpj": "98217387912",
-              "mj_process": "23913-012-031"
-            },
-            "state_public_utility_certificate": {
-              "cnpj": "97387912",
-              "mj_process": "23913-0121"
-            },
-            "municipal_public_utility_certificate": {
-              "cnpj": "214897867823",
-              "mj_process": "38478238432"
-            },
             "phone_contact": "0800-7070",
             "address": "Evergreen Terrace, 742",
             "country": "US",
@@ -89,7 +60,8 @@ API response example:
               "latitude": 44.0613302,
               "longitude": -123.0353528
             },
-            "description": "We help people"
+            "short_description": "he help people contributing with food and clothing"
+            "description": "lorem ipsum dolor sit ..."
             "donation_link": "http:donation.paypal/some_donation_link"
           }
         }
@@ -98,6 +70,8 @@ API response example:
   }
 }
 ```
+
+The above example illustrates all fields from the query, although being an GraphQL request, you can build the payload containing only the fields of your interest.
 
 ## filters
 
@@ -149,22 +123,57 @@ API response example:
   }
 ```
 
+- `phone_contact`: Filter by exact phone number.
+    + **Data Type**: `string`;
+    * example:
 
-- `federal_public_utility_certificate__cnpj`:
-- `federal_public_utility_certificate__cnpj__in`:
-- `federal_public_utility_certificate__mj_process`:
-- `federal_public_utility_certificate__mj_process__in`:
-- `state_public_utility_certificate__cnpj`:
-- `state_public_utility_certificate__cnpj__in`:
-- `state_public_utility_certificate__mj_process`:
-- `state_public_utility_certificate__mj_process__in`:
-- `municipal_public_utility_certificate__cnpj`
-- `municipal_public_utility_certificate__cnpj__in`:
-- `municipal_public_utility_certificate__mj_process`:
-- `municipal_public_utility_certificate__mj_process__in`:
-- `phone_contact`:
-- `phone_contact__in`:
-- `address`:
+```js
+  query{
+    ongs(phone_contact: "+552498877-7070"){
+      edges{
+        node{
+          name
+          phone_contact
+        }
+      }
+    }
+  }
+```
+
+- `phone_contact__in`: Filter by list of phone numbers.
+    + **Data Type**: `string`;
+    * example:
+
+```js
+  query{
+    ongs(phone_contact__in: ["+552498877-7070", "+552498877-9070", "+552498877-7077"]){
+      edges{
+        node{
+          name
+          phone_contact
+        }
+      }
+    }
+  }
+```
+
+- `address`: Filter by exact address.
+    + **Data Type**: `string`;
+    * example:
+
+```js
+  query{
+    ongs(address: ""Evergreen Terrace, 742""){
+      edges{
+        node{
+          name
+          phone_contact
+        }
+      }
+    }
+  }
+```
+
 - `address__in`:
 - `address__icontains`:
 - `country`:
@@ -194,7 +203,6 @@ Example:
 mutation{
   create_ong(input:{
     name: "WTV: Whatever 2"
-    cnas_registration_number: "0000000"
     phone_contact: "0800-7070"
     address: "Evergreen Terrace, 742"
     country: "US"
@@ -204,38 +212,12 @@ mutation{
       latitude: 44.0613302
       longitude: -123.0353528
     }
-    federal_public_utility_certificate:{
-      cnpj: "98217387912"
-      mj_process: "23913-012-031"
-    }
-    state_public_utility_certificate:{
-      cnpj: "97387912"
-      mj_process: "23913-0121"
-    }
-    municipal_public_utility_certificate:{
-      cnpj:"214897867823"
-      mj_process: "38478238432"
-    }
-    description: "We help people"
+    "short_description": "he help people contributing with food and clothing"
+    "description": "lorem ipsum dolor sit ..."
   }){
     ong{
       id
       name
-      cnas{
-        registration_number
-      }
-      federal_public_utility_certificate{
-        cnpj
-        mj_process
-      }
-      state_public_utility_certificate{
-        cnpj
-        mj_process
-      }
-      municipal_public_utility_certificate{
-        cnpj
-        mj_process
-      }
       phone_contact
       address
       country
@@ -245,6 +227,7 @@ mutation{
         latitude
         longitude
       }
+      short_description
       description
     }
   }
@@ -260,21 +243,6 @@ API response example:
       "ong": {
         "id": "T05HVHlwZToy",
         "name": "WTV: Whatever 2",
-        "cnas": {
-          "registration_number": "0000000"
-        },
-        "federal_public_utility_certificate": {
-          "cnpj": "98217387912",
-          "mj_process": "23913-012-031"
-        },
-        "state_public_utility_certificate": {
-          "cnpj": "97387912",
-          "mj_process": "23913-0121"
-        },
-        "municipal_public_utility_certificate": {
-          "cnpj": "214897867823",
-          "mj_process": "38478238432"
-        },
         "phone_contact": "0800-7070",
         "address": "Evergreen Terrace, 742",
         "country": "US",
@@ -284,7 +252,8 @@ API response example:
           "latitude": 44.0613302,
           "longitude": -123.0353528
         },
-        "description": "We help people"
+        "short_description": "he help people contributing with food and clothing",
+        "description": "lorem ipsum dolor sit ..."
       }
     }
   }
