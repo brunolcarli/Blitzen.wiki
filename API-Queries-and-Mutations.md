@@ -31,7 +31,7 @@ query{
           latitude
           longitude
         }
-        shirt_description
+        short_description
         description
         donation_link
       }
@@ -60,7 +60,7 @@ API response example:
               "latitude": 44.0613302,
               "longitude": -123.0353528
             },
-            "short_description": "he help people contributing with food and clothing"
+            "short_description": "we help people contributing with food and clothing"
             "description": "lorem ipsum dolor sit ..."
             "donation_link": "http:donation.paypal/some_donation_link"
           }
@@ -212,7 +212,7 @@ mutation{
       latitude: 44.0613302
       longitude: -123.0353528
     }
-    short_description: "he help people contributing with food and clothing"
+    short_description: "we help people contributing with food and clothing"
     description: "lorem ipsum dolor sit ..."
   }){
     ong{
@@ -252,7 +252,7 @@ API response example:
           "latitude": 44.0613302,
           "longitude": -123.0353528
         },
-        "short_description": "he help people contributing with food and clothing",
+        "short_description": "we help people contributing with food and clothing",
         "description": "lorem ipsum dolor sit ..."
       }
     }
