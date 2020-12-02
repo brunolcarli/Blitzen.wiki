@@ -1,6 +1,6 @@
 # Index
 
-- [Queries]()
+- [Queries](https://github.com/brunolcarli/Blitzen/wiki/API-Queries-and-Mutations#queries)
     + [ongs]()
 - [Mutations]()
     + [create_ong]()
