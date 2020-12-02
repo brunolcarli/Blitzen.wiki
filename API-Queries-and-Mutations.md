@@ -2,7 +2,7 @@
 
 - [Queries](https://github.com/brunolcarli/Blitzen/wiki/API-Queries-and-Mutations#queries)
     + [ongs](https://github.com/brunolcarli/Blitzen/wiki/API-Queries-and-Mutations#ongs)
-- [Mutations]()
+- [Mutations](https://github.com/brunolcarli/Blitzen/wiki/API-Queries-and-Mutations#mutations)
     + [create_ong]()
 
 # Queries
