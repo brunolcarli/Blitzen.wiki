@@ -212,8 +212,8 @@ mutation{
       latitude: 44.0613302
       longitude: -123.0353528
     }
-    "short_description": "he help people contributing with food and clothing"
-    "description": "lorem ipsum dolor sit ..."
+    short_description: "he help people contributing with food and clothing"
+    description: "lorem ipsum dolor sit ..."
   }){
     ong{
       id
