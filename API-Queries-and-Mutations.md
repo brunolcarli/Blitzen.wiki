@@ -163,7 +163,7 @@ The above example illustrates all fields from the query, although being an Graph
 
 ```js
   query{
-    ongs(address: ""Evergreen Terrace, 742""){
+    ongs(address: "Evergreen Terrace, 742"){
       edges{
         node{
           name
